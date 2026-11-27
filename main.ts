@@ -7,10 +7,11 @@ const project = fileURLToPath(new URL(".", import.meta.url));
 // Allow the packaging destination to be overridden for other build environments.
 const output = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(output, { recursive: true });
-cpSync(join(project, "app"), join(output, "app"), { recursive: true });
+// Refresh packaged paths when the destination already contains an earlier build.
+cpSync(join(project, "app"), join(output, "app"), { recursive: true, force: true });
 mkdirSync(join(output, "screenshots"), { recursive: true });
 if (existsSync(join(project, "screenshots"))) {
-  cpSync(join(project, "screenshots"), join(output, "screenshots"), { recursive: true });
+  cpSync(join(project, "screenshots"), join(output, "screenshots"), { recursive: true, force: true });
 }
 const dossier = buildDossier(output, {
   text_max_bytes: 163840,

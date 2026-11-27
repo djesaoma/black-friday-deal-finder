@@ -1,12 +1,4 @@
 {
-  "repo": "djesaoma/black-friday-deal-finder",
-  "branch": "main",
-  "screenshots": [
-    "screenshots/1-deals.jpg",
-    "screenshots/2-deal.jpg",
-    "screenshots/3-filters.jpg",
-    "screenshots/4-deal-phone.jpg"
-  ],
   "app_files": [
     "app/charts.js",
     "app/data.js",
@@ -15,5 +7,13 @@
     "app/main.js",
     "app/style.css",
     "app/views.js"
+  ],
+  "branch": "main",
+  "repo": "djesaoma/black-friday-deal-finder",
+  "screenshots": [
+    "screenshots/1-deals.jpg",
+    "screenshots/2-deal.jpg",
+    "screenshots/3-filters.jpg",
+    "screenshots/4-deal-phone.jpg"
   ]
 }

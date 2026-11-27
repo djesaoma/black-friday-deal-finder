@@ -12,24 +12,24 @@ if (portFlag >= 0 && (!Number.isInteger(candidate) || candidate < 1 || candidate
   process.exitCode = 1;
 } else {
   const port = candidate;
-const types: Record<string,string> = {
-  ".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",
-  ".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".json":"application/json; charset=utf-8",
-  ".jpg":"image/jpeg",".jpeg":"image/jpeg",".png":"image/png"
-};
-createServer((request,response) => {
-  let path = "/";
-  try { path = decodeURIComponent(new URL(request.url || "/", "http://local").pathname); }
-  catch { response.writeHead(400).end("Bad request"); return; }
-  if (path.endsWith("/")) path += "index.html";
-  const file = resolve(join(root, normalize(path)));
-  // Check the path boundary after normalization to reject traversal outside app/.
-  if (file !== root && !file.startsWith(root + sep)) { response.writeHead(403).end("Forbidden"); return; }
-  try {
-    const info = statSync(file);
-    if (!info.isFile()) throw new Error("not a file");
-    response.writeHead(200, {"content-type": types[extname(file).toLowerCase()] || "application/octet-stream","content-length":info.size,"cache-control":"no-store"});
-    createReadStream(file).pipe(response);
-  } catch { response.writeHead(404).end("Not found"); }
-}).listen(port, "127.0.0.1", () => console.log("The Price Ledger is on http://127.0.0.1:" + port));
+  const types: Record<string,string> = {
+    ".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",
+    ".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".json":"application/json; charset=utf-8",
+    ".jpg":"image/jpeg",".jpeg":"image/jpeg",".png":"image/png"
+  };
+  createServer((request,response) => {
+    let path = "/";
+    try { path = decodeURIComponent(new URL(request.url || "/", "http://local").pathname); }
+    catch { response.writeHead(400).end("Bad request"); return; }
+    if (path.endsWith("/")) path += "index.html";
+    const file = resolve(join(root, normalize(path)));
+    // Check the path boundary after normalization to reject traversal outside app/.
+    if (file !== root && !file.startsWith(root + sep)) { response.writeHead(403).end("Forbidden"); return; }
+    try {
+      const info = statSync(file);
+      if (!info.isFile()) throw new Error("not a file");
+      response.writeHead(200, {"content-type": types[extname(file).toLowerCase()] || "application/octet-stream","content-length":info.size,"cache-control":"no-store"});
+      createReadStream(file).pipe(response);
+    } catch { response.writeHead(404).end("Not found"); }
+  }).listen(port, "127.0.0.1", () => console.log("The Price Ledger is on http://127.0.0.1:" + port));
 }
