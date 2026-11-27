@@ -22,6 +22,7 @@ function filtered() {
     (state.store === "all" || d.store === state.store) &&
     (state.discount === "all" || d.discount >= Number(state.discount)));
 }
+// Sort a copy so changing the controls never mutates the source deal order.
 function sorted(list) {
   return [...list].sort((a,b) => state.sort === "discount" ? b.discount - a.discount : state.sort === "price" ? a.salePrice - b.salePrice : verdictRank[a.verdict] - verdictRank[b.verdict] || b.discount - a.discount);
 }

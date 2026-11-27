@@ -1,4 +1,5 @@
 export function discountBar(deal) {
+  // Constrain the visual meter to its track even if future input is out of range.
   const pct = Math.max(0, Math.min(100, deal.discount));
   return '<div class="bar" role="img" aria-label="' + pct + '% discount"><span style="width:' + pct + '%"></span></div>';
 }

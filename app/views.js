@@ -5,6 +5,7 @@ const icon = (name, label="") => {
   return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+(paths[name]||paths.arrow)+'</svg>'+label;
 };
 const verdictClass = v => v.toLowerCase().replace(" ","-");
+// Keep category and retailer together so each card identifies its offer at a glance.
 function card(d) {
   return '<article class="deal-card"><div class="card-top"><span class="category">'+d.category+' · '+d.store+'</span><span class="discount">-'+d.discount+'%</span></div><h3><a href="#/deal/'+d.id+'">'+d.name+'</a></h3><div class="price-row"><strong>'+money(d.salePrice)+'</strong><del>'+money(d.usualPrice)+'</del></div><div class="price-meter">'+discountBar(d)+'</div><div class="card-foot"><span class="stamp stamp-'+verdictClass(d.verdict)+'">'+d.verdict+'</span><span class="checked">Checked <time>'+d.checkedAt+'</time></span></div><p class="card-evidence">'+d.evidence+'</p><a class="text-link" href="'+d.storeUrl+'" target="_blank" rel="noopener">See it at '+d.store+' '+icon("arrow")+'</a></article>';
 }

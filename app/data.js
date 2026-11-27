@@ -46,6 +46,7 @@ const rows = [
 export const deals = rows.map(([id,name,store,salePrice,usualPrice,category,verdict,evidence,asin,source]) => {
   const rawDiscount = (usualPrice - salePrice) / usualPrice;
   const discount = Math.round(rawDiscount * 100);
+  // Preserve source-backed lows; apply the documented discount rule to other entries.
   const checkedVerdict = verdict === "NEW LOW" ? verdict : store === "Amazon" && rawDiscount >= 0.4 ? "STRONG DEAL" : "ROUTINE SALE";
   const storeUrl = store === "Best Buy" ? "https://www.bestbuy.com/product/" + (id === "sony-xm5-bestbuy" ? "sony-wh-1000xm5-wireless-noise-cancelling-over-the-ear-headphones-black/J7XSRH5CXG" : id === "airpods-pro-3-bestbuy" ? "apple-airpods-pro-3-wireless-active-noise-cancelling-earbuds-with-heart-rate-sensing-feature-white/JJGCQLYK5F" : id === "macbook-air-m5-bestbuy" ? "apple-macbook-air-13-inch-laptop-m5-chip-with-10-core-cpu-and-8-core-gpu-16gb-memory-512gb-ssd-sky-blue/JJGCQLK8RP" : "switch-2-mario-kart-world-bundle/J7GSL57WWG") : store === "Walmart" ? "https://www.walmart.com/ip/Apple-AirPods-4/11381374703" : amazon(asin);
   const sourceUrl = store === "Amazon" ? source.url : id === "sony-xm5-bestbuy" ? source.url : storeUrl;
