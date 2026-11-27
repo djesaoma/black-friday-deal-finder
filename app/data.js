@@ -5,6 +5,7 @@ const sourceBestBuy = { label: "Best Buy Black Friday product listing, Nov 27", 
 const sourceHothardware = { label: "HotHardware, Best Buy Black Friday doorbuster, Nov 20", url: "https://hothardware.com/news/best-buy-doorbuster-deals-slash-sony-wh-1000xm5-all-time-low" };
 const sourceWalmart = { label: "Walmart product listing, checked Nov 27", url: "https://www.walmart.com/ip/Apple-AirPods-4/11381374703" };
 const amazon = id => "https://www.amazon.com/dp/" + id;
+// Keep this editorially checked source order stable for the default listing.
 const rows = [
   ["ninja-air-fryer-xl","Ninja Air Fryer XL (5.5-quart)","Amazon",89.99,179.99,"Kitchen","STRONG DEAL","Half-price on a well-known 5.5-quart model; the source calls out the 1,750W five-in-one basket.","B08QKTXT1N",sourcePopsci],
   ["bose-soundlink-micro","Bose SoundLink Micro (2nd Gen)","Amazon",79,129,"Audio","STRONG DEAL","A compact waterproof speaker is $50 under the source’s list price, with 12 hours of battery life.","B0FF4RY23S",sourcePopsci],

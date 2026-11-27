@@ -43,4 +43,5 @@ function bind() {
   main.querySelectorAll("select[data-state]").forEach(el => el.addEventListener("change", e => { state[e.target.dataset.state] = e.target.value; render(); }));
 }
 window.addEventListener("hashchange", render);
+// Read the initial hash before the first render so linked filters are immediately reflected.
 render();
