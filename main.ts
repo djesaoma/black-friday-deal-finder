@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
 
 const project = fileURLToPath(new URL(".", import.meta.url));
+// Allow the packaging destination to be overridden for other build environments.
 const output = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(output, { recursive: true });
 cpSync(join(project, "app"), join(output, "app"), { recursive: true });

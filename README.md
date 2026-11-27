@@ -18,3 +18,5 @@ The 34 checked entries cover 11 categories across Amazon, Best Buy, and Walmart.
     node serve.ts --port 8123
 
 If using the optional server, open http://127.0.0.1:8123/ in a browser. Retailer and source links open only when you choose them.
+
+Build the submission bundle with `node main.ts`; it packages the existing screenshots without capturing new ones.

@@ -23,6 +23,7 @@ createServer((request,response) => {
   catch { response.writeHead(400).end("Bad request"); return; }
   if (path.endsWith("/")) path += "index.html";
   const file = resolve(join(root, normalize(path)));
+  // Check the path boundary after normalization to reject traversal outside app/.
   if (file !== root && !file.startsWith(root + sep)) { response.writeHead(403).end("Forbidden"); return; }
   try {
     const info = statSync(file);

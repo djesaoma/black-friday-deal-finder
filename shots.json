@@ -1,6 +1,34 @@
 [
-  {"file":"1-deals.jpg","path":"#/","viewport":{"width":1280,"height":1000}},
-  {"file":"2-deal.jpg","path":"#/deal/dyson-v9","viewport":{"width":1280,"height":1000}},
-  {"file":"3-filters.jpg","path":"#/?q=Dyson&category=Home","viewport":{"width":1280,"height":1000}},
-  {"file":"4-deal-phone.jpg","path":"#/deal/sony-xm5-bestbuy","viewport":{"width":390,"height":844}}
+  {
+    "file": "1-deals.jpg",
+    "path": "#/",
+    "viewport": {
+      "width": 1280,
+      "height": 1000
+    }
+  },
+  {
+    "file": "2-deal.jpg",
+    "path": "#/deal/dyson-v9",
+    "viewport": {
+      "width": 1280,
+      "height": 1000
+    }
+  },
+  {
+    "file": "3-filters.jpg",
+    "path": "#/?q=Dyson&category=Home",
+    "viewport": {
+      "width": 1280,
+      "height": 1000
+    }
+  },
+  {
+    "file": "4-deal-phone.jpg",
+    "path": "#/deal/sony-xm5-bestbuy",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  }
 ]
